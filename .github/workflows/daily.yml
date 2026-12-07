@@ -90,7 +90,16 @@ jobs:
           key: fastembed-${{ hashFiles('profile/config.yaml') }}
           restore-keys: fastembed-
 
-      - run: uv sync --frozen
+      # Base model and fine-tuned weights for the style marker (~650 MB), pinned
+      # in src/paperboard/detector.py; the key changes when those pins do.
+      - name: Cache detector model
+        uses: actions/cache@v4
+        with:
+          path: .cache/detector
+          key: detector-${{ hashFiles('src/paperboard/detector.py') }}
+          restore-keys: detector-
+
+      - run: uv sync --frozen --extra detector
 
       - name: Fetch, score, render
         run: uv run paperboard run

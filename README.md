@@ -18,6 +18,20 @@ everything from the week, ranked. `profile/config.yaml` sets the categories,
 weights and the embedding model. The site's "How it works" page describes the
 method in full.
 
+## Style marker (experimental)
+
+Titles whose abstract scores at or above a threshold on
+[Wizard Boxer](https://github.com/benjamin-recht/wizard-boxer)'s neural text
+classifier (MIT; a fine-tuned delta over Answer.AI/LightOn's Apache-2.0
+ModernBERT-base) get a small ✱, explained in neutral terms on the "How it
+works" page. The score is saved per paper as `style_score` in `papers.json`; it
+is not part of the ranking. Settings are under `detector:` in
+`profile/config.yaml` (`show_on_site: false` keeps the marker to the email). It
+needs the optional extra, `uv sync --extra detector` (the workflow installs it),
+adds about two minutes to a run on CPU, and downloads ~650 MB of weights to
+`.cache/detector` the first time. Without the extra, or if it fails, the run
+goes on without markers.
+
 ## Editing the profile
 
 Edit the YAML files in `profile/` (on GitHub or locally) and push. The workflow

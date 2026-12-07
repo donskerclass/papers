@@ -7,6 +7,13 @@
 </span>
 {%- endmacro %}
 
+{#- Style marker from the optional text classifier; see the "How it works" page. -#}
+{% macro style(p) -%}
+{%- if run.detector and run.detector.on_site and p.style_mark %} <a class="style-mark" href="about.html#style-marker"
+  title="Style marker (score {{ '%.2f'|format(p.style_score) }}): an experimental automated text classifier finds this abstract's wording similar to the machine-generated examples it was trained on. It is often wrong, and it is not a statement about who wrote the paper.">{{ run.detector.marker }}</a>
+{%- endif %}
+{%- endmacro %}
+
 {% macro reasons(p) -%}
 <ul class="why">
 {%- for c in p.why_order %}
@@ -25,7 +32,7 @@
 {% macro compact(p, key) -%}
 {%- set w = p.why[key] %}
 <li class="hl-item">
-  <a class="hl-title" href="{{ p.url }}">{{ p.title }}</a>
+  <a class="hl-title" href="{{ p.url }}">{{ p.title }}</a>{{ style(p) }}
   <span class="hl-authors">{{ p.surnames[:4]|join(", ") }}{% if p.surnames|length > 4 %} et al.{% endif %}</span>
   <details class="hl-abstract"><summary>Abstract</summary><p class="abstract">{{ p.abstract }}</p></details>
   <span class="hl-meta">
@@ -49,7 +56,7 @@
   <div class="paper-head">
     <span class="rank mono">{{ p.day_rank }}</span>
     {{ meter(p) }}
-    <h3><a href="{{ p.url }}">{{ p.title }}</a>{% if p.is_new %} <span class="new-mark" title="In the latest listing">new</span>{% endif %}</h3>
+    <h3><a href="{{ p.url }}">{{ p.title }}</a>{{ style(p) }}{% if p.is_new %} <span class="new-mark" title="In the latest listing">new</span>{% endif %}</h3>
   </div>
   <p class="byline">{{ p.authors[:6]|join(", ") }}{% if p.authors|length > 6 %}, et al.{% endif %}</p>
   <p class="meta"><span class="date">{{ p.announced_human }}</span>
@@ -85,6 +92,7 @@ section.highlight .blurb { font-family: var(--sans); font-size: .78rem; color: v
 .hl-abstract { margin-top: .2rem; }
 .hl-abstract .abstract { font-size: .9rem; margin-top: .3rem; }
 .hl-because { font-style: italic; }
+.style-mark { font-family: var(--sans); font-size: .8em; font-weight: 400; color: var(--muted); text-decoration: none; cursor: help; }
 .paper:target { background: var(--accent-soft); }
 .sec-own { --sec: var(--c-own); } .sec-favorites { --sec: var(--c-favorites); }
 .sec-interests { --sec: var(--c-interests); } .sec-library { --sec: var(--c-library); }

@@ -16,6 +16,15 @@ dependencies = [
     "feedparser>=6.0",
 ]
 
+[project.optional-dependencies]
+# Optional style marker (src/paperboard/detector.py). On Linux (CI), torch comes
+# from PyTorch's CPU-only index: the default wheel pulls in ~3 GB of CUDA.
+detector = [
+    "torch>=2.3",
+    "transformers>=4.48",
+    "safetensors>=0.4",
+]
+
 [project.scripts]
 paperboard = "paperboard.cli:main"
 
@@ -26,3 +35,11 @@ build-backend = "uv_build"
 [tool.uv]
 # Prefer uv-managed CPython (native arm64 on the Mac, not the Rosetta Homebrew build).
 python-preference = "managed"
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

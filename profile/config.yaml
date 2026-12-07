@@ -48,6 +48,18 @@ scoring:
   avoid_penalty: 0.3
   avoid_margin: 0.02
 
+detector:
+  # Wizard Boxer's ModernBERT classifier (github.com/benjamin-recht/wizard-boxer),
+  # run on each abstract. Papers scoring at or above the threshold get a small
+  # marker on the page and in the email; the score is stored in papers.json as
+  # style_score. Not used in the ranking. Needs `uv sync --extra detector`.
+  # 0.6728 is Wizard Boxer's 0.1%-false-positive operating point on its own data;
+  # on pre-2022 abstracts in these categories it marks about 1-2%.
+  enabled: true
+  threshold: 0.6728
+  marker: "✱"
+  show_on_site: true          # false: only in the (private) email
+
 page:
   per_section: 5              # papers in each highlighted section
   max_per_day: 400            # most papers listed from any one day's listing

@@ -15,7 +15,7 @@ def log(msg: str) -> None:
 
 
 def cmd_run(args) -> None:
-    from . import arxiv_source, profile, render, scoring
+    from . import arxiv_source, detector, profile, render, scoring
     from .library_model import Library
 
     cfg = profile.config()
@@ -39,6 +39,10 @@ def cmd_run(args) -> None:
     t0 = time.time()
     scoring.score(papers, prof, cfg, log=log)
     log(f"scored in {time.time() - t0:.0f}s")
+    t0 = time.time()
+    detector.annotate(papers, cfg, log=log)
+    if "style_score" in papers[0]:
+        log(f"detector ran in {time.time() - t0:.0f}s")
     meta = Library().meta if Library.available() else None
     render.render(papers, prof, cfg, meta, expected)
     log("site written")

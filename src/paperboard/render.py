@@ -22,6 +22,16 @@ def _human(d: str) -> str:
     return dt.date.fromisoformat(d).strftime("%a %-d %b")
 
 
+def _detector_run(papers: list[dict], cfg: dict) -> dict | None:
+    """Settings and counts for the style marker, or None if the detector didn't run."""
+    if "style_score" not in papers[0]:
+        return None
+    dc = cfg["detector"]
+    return {"marker": dc.get("marker", "✱"), "threshold": dc.get("threshold"),
+            "on_site": dc.get("show_on_site", True),
+            "n_marked": sum(p["style_mark"] for p in papers)}
+
+
 def build_sections(papers: list[dict], per_section: int) -> list[dict]:
     new = [p for p in papers if p["is_new"]]
     out = []
@@ -67,6 +77,7 @@ def render(papers: list[dict], profile: dict, cfg: dict, library_meta: dict | No
         "library_n": (library_meta or {}).get("n_library", "?"),
         "background_n": (library_meta or {}).get("n_background", "?"),
         "library_auc": (library_meta or {}).get("tfidf_heldout_auc_arxiv_only"),
+        "detector": _detector_run(papers, cfg),
     }
     # Papers arXiv's RSS feed lists for the latest listing that the harvest
     # hasn't seen yet; the workflow reruns while this is above zero.
@@ -90,6 +101,7 @@ def render(papers: list[dict], profile: dict, cfg: dict, library_meta: dict | No
         **ctx, sections=sections, top=top, subject=subject))
     (SITE / "email_subject.txt").write_text(subject)
     # Machine-readable copy of the run, for later analysis or other front ends.
-    keep = ("arxiv", "title", "authors", "categories", "primary", "announced", "score", "ranks", "raw", "why", "penalty")
+    keep = ("arxiv", "title", "authors", "categories", "primary", "announced", "score", "ranks", "raw", "why", "penalty",
+            "style_score", "style_mark")
     (SITE / "papers.json").write_text(json.dumps({"run": run, "papers": [{k: p.get(k) for k in keep} for p in papers]}))
     (SITE / ".nojekyll").write_text("")

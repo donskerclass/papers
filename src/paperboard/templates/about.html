@@ -52,6 +52,18 @@ ul.papers li { break-inside: avoid; margin-bottom: .25rem; }
   <p>Only derived data from the library is published: the classifier's vocabulary and coefficients, and embedding
     vectors. Titles and abstracts of the library stay on my laptop.</p>
 
+  {% if run.detector and run.detector.on_site %}
+  <h2 id="style-marker">The {{ run.detector.marker }} marker</h2>
+  <p>A {{ run.detector.marker }} after a title means that an automated text classifier,
+    <a href="https://github.com/benjamin-recht/wizard-boxer">Wizard Boxer</a>, gave the abstract a score of at least
+    {{ run.detector.threshold }} on a 0-to-1 scale. The classifier is a ModernBERT model fine-tuned to separate text written before
+    2022 (arXiv abstracts among it) from text written by open-weights language models. The marker describes a
+    resemblance in wording to the classifier's training examples and nothing else: it is not a finding about how a paper
+    was written, it is often wrong, and lightly edited or very formulaic text can score high. On a sample of abstracts
+    from these categories posted before 2022 it marks about 1–2%. This week it marks {{ run.detector.n_marked }} of
+    {{ run.n_total }}. It is an experiment and does not affect the ranking.</p>
+  {% endif %}
+
   <h2>Interests</h2>
   {% for i in profile.interests %}
   <div class="interest"><h3>{{ i.name }} <span class="w">weight {{ i.weight }}</span></h3><p>{{ i.text }}</p></div>
