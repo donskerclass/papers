@@ -53,10 +53,11 @@ detector:
   # run on each abstract. Papers scoring at or above the threshold get a small
   # marker on the page and in the email; the score is stored in papers.json as
   # style_score. Not used in the ranking. Needs `uv sync --extra detector`.
-  # 0.6728 is Wizard Boxer's 0.1%-false-positive operating point on its own data;
-  # on pre-2022 abstracts in these categories it marks about 1-2%.
+  # Release v0.2.0. 0.5 is its 0.1%-false-positive operating point on its own dev
+  # data (0.9961 is the 0.01% one). On 4,339 pre-2022 abstracts in these categories
+  # it marks 0.1% (v0.1.0 at 0.6728: 1-2.5%), and 33% of 2026 abstracts.
   enabled: true
-  threshold: 0.6728
+  threshold: 0.5
   marker: "✱"
   show_on_site: true          # false: only in the (private) email
 
